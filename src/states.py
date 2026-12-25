@@ -7,8 +7,14 @@ from paths import B
 from thermo import primary, rho_s
 
 
+def read_profiles(path):
+    # Parse the archived Celsius values with Python's correctly rounded float.
+    # A one-bit difference at a 2.5 K bin edge can change Figure 4 membership.
+    return pd.read_csv(path, converters={"T_lowest_C": float})
+
+
 def reference():
-    g = pd.read_csv(B / "thermodynamic-inversion-v1/gcm-profiles.csv.gz")
+    g = read_profiles(B / "thermodynamic-inversion-v1/gcm-profiles.csv.gz")
     # Select by grid center before estimating any weights or activity counts.
     g = g[g.lon.isin([-120.0, -118.125, -116.25]) & g.lat.between(38, 44)].copy()
     assert g.groupby("winter_start").ngroups == 10

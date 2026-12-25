@@ -70,6 +70,14 @@ duration, background, precipitation over each glacier and modeled ELAs.
 The control and orographic fits using weighted northern ELAs also reproduced
 the recorded results. The ELA drop from accumulation areas was 441.625 m.
 
+* **Temperature matching.** A profile at a boundary of the 5 K window in
+  Figure 4 can move in or out if a CSV reader rounds the temperature
+  differently. We use the same decimal conversion for both sets of
+  temperatures and check every matched median and 95th percentile against
+  the archived calculations. A separate calculation using the original
+  single-precision Kelvin temperatures for the window boundaries changed
+  individual quantiles by at most 0.0047 mm. The reported ratios and
+  percentages in Table S9 were unchanged at the printed precision.
 * **Numerical grid.** Tripling the number of duration and background intervals
   to 252 and 600 retained the original grid points. The counts at 100 m
   remained 114 and 12, even after extending the background ceiling to 8,000 mm.

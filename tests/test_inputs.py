@@ -66,6 +66,13 @@ def test_selection_and_printed_values():
 
 def test_gcm_screen():
     raw = reference()
+    # Confirm the temperature bins use the same decimal values on each platform.
+    archived = pd.read_csv(
+        B / "thermodynamic-inversion-v1/gcm-profiles.csv.gz",
+        usecols=["T_lowest_C"],
+        float_precision="round_trip",
+    )
+    np.testing.assert_array_equal(raw.T_lowest_C, archived.loc[raw.index, "T_lowest_C"])
     assert len(raw) == 2123 * 12
     flowing = raw.direction_from_deg.between(225, 315)
     ok = flowing & (raw.u >= 2) & (raw.RH_water >= 0.65)

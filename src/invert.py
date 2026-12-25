@@ -5,14 +5,14 @@ import pandas as pd
 
 from flow import limit
 from paths import S
-from states import profiles
+from states import profiles, read_profiles
 
 bg = (np.arange(200) + 0.5) * 25
 cases = [9.3, 5.0]
 
 
 def prior():
-    g = pd.read_csv(S / "profiles.csv")
+    g = read_profiles(S / "profiles.csv")
     check = profiles()
     for k in [
         "speed",
