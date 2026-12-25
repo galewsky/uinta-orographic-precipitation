@@ -3,10 +3,13 @@ message: "Please cite this version of the analysis and credit the data providers
 title: "Replication package for Orographic Precipitation and the Last Glaciation of the Uinta Mountains"
 type: software
 version: "1.0.0"
+doi: "10.5281/zenodo.25638312"
+date-released: "2026-12-25"
 authors:
   - family-names: Galewsky
     given-names: Joseph
     affiliation: University of New Mexico
+    orcid: "https://orcid.org/0000-0001-8236-6839"
 repository-code: "https://github.com/galewsky/uinta-orographic-precipitation"
 license: MIT
 keywords:

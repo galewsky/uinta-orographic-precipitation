@@ -15,7 +15,8 @@ sensitivity results, checks on Tables S1–S11 and seven figures.
 
 Download `uinta-v1.0.0-code.zip`, `uinta-v1.0.0-inputs.zip`,
 `uinta-v1.0.0-results.zip` and `SHA256SUMS` from the
-[versioned release](https://github.com/galewsky/uinta-orographic-precipitation/releases/tag/v1.0.0).
+[Zenodo archive](https://doi.org/10.5281/zenodo.25638312) or the matching
+[GitHub release](https://github.com/galewsky/uinta-orographic-precipitation/releases/tag/v1.0.0).
 Use an empty directory containing these four files. The results archive is
 optional if you plan to run the full analysis from scratch.
 
@@ -86,7 +87,12 @@ The [source](src), [workflow](workflow) and [tests](tests) use
 
 ## Citation and terms
 
-Use [CITATION.cff](CITATION.cff) to cite the code. The original analysis code
+Galewsky, J. (2026). *Replication package for Orographic Precipitation and
+the Last Glaciation of the Uinta Mountains* (Version 1.0.0). Zenodo.
+[doi:10.5281/zenodo.25638312](https://doi.org/10.5281/zenodo.25638312).
+Machine-readable metadata are in [CITATION.cff](CITATION.cff).
+
+The original analysis code
 is licensed under [MIT](LICENSE). Joseph Galewsky's original results and figures
 are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 See [data sources and reuse](DATA-SOURCES.md) for the separate terms and
