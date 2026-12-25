@@ -1,0 +1,10 @@
+# Data are kept locally for a separate, versioned scientific deposit.
+/inputs/
+/build/
+/build-*/
+/.venv*/
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

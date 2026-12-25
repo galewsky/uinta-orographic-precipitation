@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this version of the analysis and credit the data providers listed in DATA-SOURCES.md."
+title: "Replication package for Orographic Precipitation and the Last Glaciation of the Uinta Mountains"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Galewsky
+    given-names: Joseph
+    affiliation: University of New Mexico
+repository-code: "https://github.com/galewsky/uinta-orographic-precipitation"
+license: MIT
+keywords:
+  - glaciers
+  - orographic precipitation
+  - paleoclimate
+  - Lake Bonneville
+  - Uinta Mountains

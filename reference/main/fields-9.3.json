@@ -1,0 +1,29 @@
+{
+  "posterior": "uinta-revision/analysis_jg/posterior-9.3.npz",
+  "sha256": "5a2a54f63489f62e70532335b26fa17000f4b74cb61acfb2da2a915a43f07d9e",
+  "resampled_draws": 8192,
+  "distinct_transfers": 2426,
+  "quantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "regional": {
+    "west_mm": [
+      2860.2337089672333,
+      3081.4597837407123,
+      3297.6391407510664
+    ],
+    "north_mm": [
+      1179.064288398399,
+      1301.8302190451946,
+      1426.339805754922
+    ],
+    "west_north_ratio": [
+      2.109187311484086,
+      2.3662873610945483,
+      2.670471815639796
+    ]
+  },
+  "max_glacier_precip_replay_error_mm": 3.410605131648481e-12
+}

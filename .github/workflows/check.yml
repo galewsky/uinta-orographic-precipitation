@@ -1,0 +1,59 @@
+name: Test Uinta analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Recompute all fits and sensitivities from the published inputs
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      UINTA_FONT: dejavu
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.9"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - name: Install pinned packages
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-lock.txt
+          python -m pip check
+      - name: Test without data
+        run: python run.py smoke --out build-smoke
+      - name: Retrieve versioned archives and verify checksums
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0 --pattern 'uinta-*.zip' --pattern SHA256SUMS
+          sha256sum -c SHA256SUMS
+          unzip -q uinta-v1.0.0-inputs.zip
+      - name: Restore provider outlines and check archived results
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: |
+          python prepare_glaciers.py
+          unzip -q uinta-v1.0.0-results.zip
+          sha256sum -c build/RESULTS.sha256
+          python run.py verify
+          python run.py figures
+          python run.py verify
+      - name: Recompute from inputs
+        if: github.event_name == 'workflow_dispatch' && inputs.full
+        run: python run.py full --workers 2 --out build-full
