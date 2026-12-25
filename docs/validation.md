@@ -18,6 +18,13 @@ paired that column with both sampled scale heights, and used each stage's weight
 The separate calculation in [column_check.py](../workflow/sensitivity/column_check.py)
 reproduced the archived saturation diagnostic to within 0.000001 mm.
 
+Both scale heights for a profile have the same saturation value but can have
+different weights. Interpolating between cumulative weight midpoints makes
+the median slightly sensitive to the order of these ties. We use the scalar
+NumPy 2.2.6 sort order of the original calculation on both platforms. As a
+check, combining the two weights before sorting changed each estimated
+median gain by less than 0.00001 mm. Both still round to 1.6 mm.
+
 | Distribution | Median modeled W (mm) | Median paired saturation column (mm) | Median paired W / saturation | Weight above saturation reference |
 | --- | ---: | ---: | ---: | ---: |
 | After the water budget, before the ELA fit | 11.30 | 8.49 | 1.31 | 85.0% |

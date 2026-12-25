@@ -80,7 +80,10 @@ np.testing.assert_array_equal(z["observed_ELA"], original)
 
 
 def quant(x, w):
-    order = np.argsort(x)
+    # Reproduce the scalar NumPy 2.2.6 quicksort used for the archived fits.
+    # SIMD quicksort can swap equal values with unequal weights, shifting the
+    # interpolation points. Use the scalar path for the sort keys only.
+    order = np.argsort(np.asarray(x, dtype=np.longdouble), kind="quicksort")
     p = w[order]
     return np.interp([0.05, 0.5, 0.95], (p.cumsum() - 0.5 * p) / p.sum(), np.asarray(x)[order])
 

@@ -232,11 +232,24 @@ def test_paired_saturation_diagnostic():
 
 
 @pytest.mark.fit
-def test_discussion_lake_and_vapor():
+def test_discussion_lake_and_vapor(atmosphere):
+    from column_check import reference_columns
+    from refit import quant
+
     results = pd.read_csv(REVIEW / "column_check.csv").set_index("stage").loc[["cold", "warm"]]
     np.testing.assert_allclose(results.saturation_gain_mm, [1.56462, 1.55650], rtol=0, atol=1e-5)
     np.testing.assert_allclose(results.fitted_gain_mm, [6.65449, 10.57617], rtol=0, atol=1e-5)
     assert results.saturation_gain_mm.round(1).tolist() == [1.6, 1.6]
+    # Saturation at the original temperature is independent of scale height.
+    # Combine the two weights per profile to remove the corresponding ties.
+    ids = atmosphere.profile.to_numpy()
+    np.testing.assert_array_equal(np.bincount(ids), 2)
+    gain = reference_columns() - atmosphere.groupby("profile").TCWV_mm.first().to_numpy()
+    grouped = [
+        quant(gain, np.bincount(ids, weights=w))[1] for w in np.load(OUT / "weights-THAR.npy")[1:]
+    ]
+    np.testing.assert_allclose(grouped, [1.564624, 1.556499], rtol=0, atol=1e-6)
+    np.testing.assert_allclose(grouped, results.saturation_gain_mm, rtol=0, atol=1e-5)
     assert results.fitted_gain_mm.round(1).tolist() == [6.7, 10.6]
     np.testing.assert_allclose(results.flux_7h_W_m2, [660.17, 1049.22], rtol=0, atol=0.01)
     np.testing.assert_allclose(results.flux_from_rounded_gain_W_m2, [665, 1050], rtol=0, atol=2)
